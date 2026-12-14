@@ -660,7 +660,7 @@ function Shannon(options) {
 				i += 4;
 			} else {
 				for(j = 0; j < n; j++) {
-					buffer[i + j] = (sbuf >> (i * 8)) & 0xFF;
+					buffer[i + j] = (sbuf >> (j * 8)) & 0xFF;
 				}
 
 				break;

@@ -36,4 +36,21 @@ describe('Test Shannon', function() {
 
         done();
     });
+
+    it('Test Shannon MAC with length not a multiple of 4', function (done) {
+        this.timeout(1000);
+
+        let fullMac = Buffer.from([0x43, 0x23, 0x86, 0x24, 0xf3, 0xc9, 0x0c, 0x58, 0x79, 0xf4, 0xd3, 0xef, 0x83, 0x98, 0x2e, 0x4e]);
+
+        // A shorter MAC is a prefix of the longer one, as in the C reference implementation.
+        for (let len = 1; len <= 16; len++) {
+            let s = new Shannon(key);
+            s.encrypt('Hello World');
+            let mac = s.finish(Buffer.alloc(len));
+
+            expect(mac).to.deep.equal(fullMac.slice(0, len), 'MAC length ' + len);
+        }
+
+        done();
+    });
 });
